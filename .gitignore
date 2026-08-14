@@ -1,0 +1,9 @@
+.venv/
+config.yaml
+cache/*.pkl
+__pycache__/
+*.pyc
+.DS_Store
+watchlist.csv
+cache/*
+!cache/.gitkeep

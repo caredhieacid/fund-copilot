@@ -1,0 +1,6 @@
+interface:
+  display_name: "基金副驾 fund-copilot"
+  short_description: "用公开净值数据筛选支付宝可搜索购买的公募基金候选"
+  default_prompt: "筛选适合长期持有的公募基金候选，输出基金代码、风险调整后排名、回撤和风险提示。"
+policy:
+  allow_implicit_invocation: true

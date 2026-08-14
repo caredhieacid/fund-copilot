@@ -1,0 +1,88 @@
+# 默认配置：best 模式跨全类别（含 QDII）分组推荐；类别内按风险调整后表现排名。
+defaults:
+  strategy: best             # best | core-index | bond | active | balanced | all
+  risk: medium               # low | medium | high
+  holding_years: 3
+  top_n: 5
+  preselect_count: 30
+  min_history_years: 3
+  risk_free_rate: 0.015
+  allow_qdii: false
+  allow_lockup: false
+  allow_limited_purchase: true
+  prefer_share_class: auto   # auto | A | C | keep-all
+  cache_ttl_hours: 8
+  workers: 3
+  max_per_index: 1           # 自动模式：最终排名同一指数最多保留几只（0 关闭）
+  preselect_per_index: 3     # 自动模式：预选池同一指数最多保留几只
+  size_floor_yi: 0.5         # 自动模式：份额规模低于该值（亿份）直接剔除（清盘风险）
+  size_flag_yi: 2.0          # 份额规模低于该值（亿份）打风险标记
+
+# 下面三个关键词列表会与程序内置默认取并集：升级后旧配置不会丢失新增关键词；
+# 如需彻底移除某个内置关键词，需要改 scripts/fund_picker.py。
+filters:
+  exclude_keywords:
+    - 封闭
+    - 定开
+    - 持有        # 覆盖 N个月持有/一年持有/滚动持有 等锁定期产品命名
+    - 滚动
+    - 养老
+    - FOF
+    - REIT
+    - 分级
+    - 后端
+    - 美元
+    - 港币
+  theme_keywords:
+    - 医药
+    - 医疗
+    - 新能源
+    - 半导体
+    - 芯片
+    - 军工
+    - 证券
+    - 银行
+    - 白酒
+    - 消费
+    - 有色
+    - 煤炭
+    - 房地产
+    - 互联网
+    - 人工智能
+    - 机器人
+    - 传媒
+    - 游戏
+    - 通信
+    - 光伏
+    - 电池
+    - 化工
+    - 油气
+    - 黄金
+    - 商品
+    - 信息技术
+    - 金融
+    - 地产
+    - 能源
+    - 材料
+    - 环保
+    - 农业
+    - 电力
+    - 基建
+    - 红利        # 策略指数（smart beta），不按宽基核心参赛
+    - 低波
+    - 港股        # 港股通敞口含汇率与海外市场因素
+  # 注意：broad_index_keywords 里的 红利 仍保留用于指数分组去重；
+  # 分类时 theme 优先，故红利/低波/港股基金默认归入 thematic-index。
+  broad_index_keywords:
+    - 沪深300
+    - 中证A500
+    - 中证500
+    - 中证1000
+    - 中证800
+    - 上证50
+    - 深证100
+    - 创业板
+    - 科创50
+    - 国证2000
+    - 全指
+    - 红利
